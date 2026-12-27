@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17130e">
+<title>Dazzling Events Vendor</title>
+<style>
+:root{--gold:#d9ad55;--dark:#17130e;--cream:#fbf7ee;--muted:#766f63}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);font-family:Arial,sans-serif;color:#211d17}
+header{background:var(--dark);color:#f4d58f;padding:13px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+header img{width:43px;height:43px;object-fit:cover;border-radius:10px;background:white}
+.brand{font-weight:800;letter-spacing:.7px;font-size:14px}.brand small{display:block;font-size:10px;letter-spacing:2px;margin-top:3px}
+button{border:0;border-radius:12px;padding:12px 15px;font-weight:700;cursor:pointer}
+.lang{margin-left:auto;background:#332a1c;color:#f4d58f}
+main{padding:16px;max-width:680px;margin:auto;padding-bottom:90px}
+.hero{background:linear-gradient(135deg,#17130e,#544021);color:white;padding:22px;border-radius:20px;margin:4px 0 20px}
+.hero .eyebrow{color:#f4d58f;font-size:12px;font-weight:bold;letter-spacing:1.5px}
+h1{font-size:25px;margin:9px 0}.hero p{color:#eee1c8;line-height:1.5;margin-bottom:17px}
+.gold{background:var(--gold);color:#1d170d}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}
+h2{font-size:19px;margin:0}.muted{color:var(--muted);font-size:13px}
+.card{background:white;border:1px solid #eee5d5;border-radius:17px;padding:15px;margin:12px 0;box-shadow:0 3px 12px #392a100b}
+.eventtop{height:88px;border-radius:12px;background:linear-gradient(120deg,#292015,#a27a36);display:flex;align-items:center;justify-content:center;color:#ffe7b1;font-size:38px;margin-bottom:12px}
+.eventtitle{font-size:18px;font-weight:800;margin:5px 0 9px}
+.meta{font-size:13px;color:#625b50;line-height:1.8}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.primary{background:#1b1711;color:#f7d88f}.outline{background:#f5ead3;color:#4b3716}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e8dfd0;display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:6}
+nav button{background:transparent;color:#655c4f;font-size:11px;padding:7px 9px}
+nav button.active{color:#8c641e;background:#fbf1dc}
+.stalls{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0}
+.stall{border:1px solid #e4d8c4;background:white;border-radius:12px;padding:12px;text-align:left}
+.stall strong{display:block;font-size:15px}.stall small{display:block;color:#71695d;margin-top:5px}
+.stall.selected{border:2px solid #b4832d;background:#fff6e4}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 5px}
+input{width:100%;padding:13px;border:1px solid #d9cfbd;border-radius:10px;font-size:15px}
+.notice{background:#fff2d7;border-radius:12px;padding:12px;font-size:12px;line-height:1.5;color:#644a1b;margin:12px 0}
+.badge{display:inline-block;background:#fff0cf;color:#765016;border-radius:20px;padding:6px 10px;font-size:11px;font-weight:bold}
+.hidden{display:none!important}.empty{text-align:center;padding:35px 10px;color:#777}
+footer{text-align:center;color:#8b8377;font-size:11px;margin:25px 0}
+</style>
+</head>
+<body>
+<header>
+<img src="assets/dazzling-events-logo.jpg" alt="Dazzling Events logo">
+<div class="brand">DAZZLING EVENTS<small>VENDOR BOOKING</small></div>
+<button class="lang" id="langBtn" onclick="toggleLang()">हिन्दी</button>
+</header>
+<main id="app"></main>
+<nav>
+<button id="nav-home" class="active" onclick="go('home')">⌂<br><span data-en="Home" data-hi="होम">Home</span></button>
+<button id="nav-events" onclick="go('events')">▦<br><span data-en="Events" data-hi="इवेंट">Events</span></button>
+<button id="nav-bookings" onclick="go('bookings')">▣<br><span data-en="Bookings" data-hi="बुकिंग">Bookings</span></button>
+<button id="nav-profile" onclick="go('profile')">♙<br><span data-en="Profile" data-hi="प्रोफाइल">Profile</span></button>
+</nav>
+<script>
+let hindi=false, page='home', chosen=null, bookings=[];
+const events=[
+{ id:1,title:'New Year Celebration',date:'03 January 2027',venue:'Concorde Epitome',area:'Electronic City, Bengaluru',crowd:'2000+ Expected Footfall',time:'11:00 AM – 10:00 PM',desc:'Grand DJ Night, stage shows, flea market, live food counters and kids games.',stalls:[['A01','10 × 10 ft',10000],['A02','10 × 10 ft',10000],['A03','10 × 10 ft',12000],['A04','10 × 10 ft',10000],['B01','8 × 8 ft',8000],['B02','8 × 8 ft',8000]]},
+{ id:2,title:'Pongal Celebration',date:'09 January 2027',venue:'Nambiar Millenia',area:'Sarjapur Road, Bengaluru',crowd:'600+ Premium Flats',time:'11:00 AM – 9:00 PM',desc:'Kite flying, tug of war, rangoli, cultural showcase, flea market and food stalls.',stalls:[['P01','10 × 10 ft',9000],['P02','10 × 10 ft',9000],['P03','10 × 10 ft',11000],['Q01','8 × 8 ft',7000],['Q02','8 × 8 ft',7000]]},
+{ id:3,title:'Kite Flying & Sports Day',date:'16 January 2027',venue:'SJR Blue Waters',area:'Haralur, Bengaluru',crowd:'1200+ Premium Flats',time:'11:00 AM – 9:00 PM',desc:'Sports activities, kite flying, cricket tournament, flea market and kids games.',stalls:[['K01','10 × 10 ft',10000],['K02','10 × 10 ft',10000],['K03','10 × 10 ft',12000],['K04','8 × 8 ft',8000]]}
+];
+const tr=(en,hi)=>hindi?hi:en;
+function toggleLang(){hindi=!hindi;document.getElementById('langBtn').textContent=hindi?'English':'हिन्दी';render()}
+function go(p){page=p;chosen=null;render();document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));document.getElementById('nav-'+p).classList.add('active')}
+function card(e){return `<div class="card"><div class="eventtop">✦</div><div class="eventtitle">${e.title}</div><div class="meta">📅 ${e.date}<br>📍 ${e.venue} · ${e.area}<br>👥 ${e.crowd}<br>◷ ${e.time}</div><div class="row"><span class="muted">${e.stalls.length} ${tr('stall options','स्टॉल विकल्प')}</span><button class="primary" onclick="details(${e.id})">${tr('View & Book','देखें और बुक करें')}</button></div></div>`}
+function render(){
+const a=document.getElementById('app');
+if(page==='home') a.innerHTML=`<section class="hero"><div class="eyebrow">${tr('WELCOME TO DAZZLING EVENTS','DAZZLING EVENTS में आपका स्वागत है')}</div><h1>${tr('Find your next business opportunity.','अपना अगला व्यावसायिक अवसर खोजें।')}</h1><p>${tr('Explore upcoming events, choose a stall and send your booking request.','आगामी इवेंट देखें, स्टॉल चुनें और बुकिंग अनुरोध भेजें।')}</p><button class="gold" onclick="go('events')">${tr('EXPLORE EVENTS','इवेंट देखें')} →</button></section><div class="sectionhead"><h2>${tr('Upcoming Events','आगामी इवेंट')}</h2></div>${events.slice(0,2).map(card).join('')}`;
+if(page==='events') a.innerHTML=`<h2>${tr('Upcoming Events','आगामी इवेंट')}</h2><p class="muted">${tr('Select an event to view stall options.','स्टॉल विकल्प देखने के लिए इवेंट चुनें।')}</p>${events.map(card).join('')}`;
+if(page==='bookings') a.innerHTML=`<h2>${tr('My Booking Requests','मेरे बुकिंग अनुरोध')}</h2>${bookings.length?bookings.map(b=>`<div class="card"><b>${b.event}</b><p class="meta">${tr('Stall','स्टॉल')} ${b.stall} · ${b.id}</p><p>${tr('Total','कुल')}: ₹${b.total} · ${tr('50% advance after approval','मंजूरी के बाद 50% एडवांस')}: ₹${b.advance}</p><span class="badge">${tr('Pending Admin Approval','एडमिन की मंजूरी लंबित')}</span></div>`).join(''):`<div class="empty">▣<h3>${tr('No booking requests yet','अभी कोई बुकिंग नहीं है')}</h3><p>${tr('Your booking requests will appear here.','आपके बुकिंग अनुरोध यहां दिखेंगे।')}</p><button class="primary" onclick="go('events')">${tr('Browse Events','इवेंट देखें')}</button></div>`}`;
+if(page==='profile') a.innerHTML=`<div class="card" style="text-align:center;padding:25px"><div style="font-size:45px">♙</div><h2>${tr('Vendor Profile','वेंडर प्रोफाइल')}</h2><p class="muted">${tr('Demo profile – phone OTP login will be connected in the next development phase.','डेमो प्रोफाइल – मोबाइल OTP लॉगिन अगले चरण में जोड़ा जाएगा।')}</p><label>${tr('Mobile number','मोबाइल नंबर')}</label><input placeholder="+91 XXXXX XXXXX" inputmode="tel"><div class="notice">${tr('This preview does not send OTP or store account details.','इस प्रीव्यू में OTP नहीं भेजा जाता और अकाउंट विवरण सेव नहीं होते।')}</div></div>`;
+}
+function details(id){
+let e=events.find(x=>x.id===id);page='detail';document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+document.getElementById('app').innerHTML=`<button class="outline" onclick="go('events')">← ${tr('Back to Events','इवेंट पर वापस')}</button><div class="card"><div class="eventtop">✦</div><h2>${e.title}</h2><p class="meta">📅 ${e.date}<br>📍 ${e.venue}, ${e.area}<br>◷ ${e.time}<br>👥 ${e.crowd}</p><p>${e.desc}</p></div><h2>${tr('Choose a Stall','स्टॉल चुनें')}</h2><p class="muted">${tr('Tap one stall to select it.','चुनने के लिए किसी स्टॉल पर टैप करें।')}</p><div class="stalls">${e.stalls.map(s=>`<button class="stall ${chosen===s[0]?'selected':''}" onclick="selectStall('${s[0]}',${e.id})"><strong>${tr('Stall','स्टॉल')} ${s[0]}</strong><small>${s[1]}</small><b>₹${s[2].toLocaleString('en-IN')}</b></button>`).join('')}</div><div class="notice">${tr('Booking is subject to admin approval. 50% advance is payable only after approval.','बुकिंग एडमिन की मंजूरी पर निर्भर है। 50% एडवांस मंजूरी के बाद देना होगा।')}</div><button class="primary" style="width:100%" onclick="requestBooking(${e.id})">${tr('Send Booking Request','बुकिंग अनुरोध भेजें')}</button>`;
+}
+function selectStall(id,eid){chosen=id;details(eid)}
+function requestBooking(eid){
+if(!chosen){alert(tr('Please select a stall first.','पहले स्टॉल चुनें।'));return}
+let e=events.find(x=>x.id===eid),s=e.stalls.find(x=>x[0]===chosen);
+let name=prompt(tr('Enter your name','अपना नाम लिखें'));if(!name)return;
+let biz=prompt(tr('Enter business name','व्यवसाय का नाम लिखें'));if(!biz)return;
+bookings.unshift({id:'DEMO-'+Date.now().toString().slice(-6),event:e.title,stall:s[0],total:s[2],advance:Math.round(s[2]*.5),vendor:name+' / '+biz});
+go('bookings');alert(tr('Demo request added. No real booking has been sent to Dazzling Events.','डेमो अनुरोध जोड़ा गया। Dazzling Events को वास्तविक बुकिंग नहीं भेजी गई है।'));
+}
+render();
+</script>
+</body></html>
