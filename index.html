@@ -83,7 +83,31 @@ const a=document.getElementById('app');
 if(page==='home') a.innerHTML=`<section class="hero"><div class="eyebrow">${tr('WELCOME TO DAZZLING EVENTS','DAZZLING EVENTS में आपका स्वागत है')}</div><h1>${tr('Find your next business opportunity.','अपना अगला व्यावसायिक अवसर खोजें।')}</h1><p>${tr('Explore upcoming events, choose a stall and send your booking request.','आगामी इवेंट देखें, स्टॉल चुनें और बुकिंग अनुरोध भेजें।')}</p><button class="gold" onclick="go('events')">${tr('EXPLORE EVENTS','इवेंट देखें')} →</button></section><div class="sectionhead"><h2>${tr('Upcoming Events','आगामी इवेंट')}</h2></div>${events.slice(0,2).map(card).join('')}`;
 if(page==='events') a.innerHTML=`<h2>${tr('Upcoming Events','आगामी इवेंट')}</h2><p class="muted">${tr('Select an event to view stall options.','स्टॉल विकल्प देखने के लिए इवेंट चुनें।')}</p>${events.map(card).join('')}`;
 if(page==='bookings') a.innerHTML=`<h2>${tr('My Booking Requests','मेरे बुकिंग अनुरोध')}</h2>${bookings.length?bookings.map(b=>`<div class="card"><b>${b.event}</b><p class="meta">${tr('Stall','स्टॉल')} ${b.stall} · ${b.id}</p><p>${tr('Total','कुल')}: ₹${b.total} · ${tr('50% advance after approval','मंजूरी के बाद 50% एडवांस')}: ₹${b.advance}</p><span class="badge">${tr('Pending Admin Approval','एडमिन की मंजूरी लंबित')}</span></div>`).join(''):`<div class="empty">▣<h3>${tr('No booking requests yet','अभी कोई बुकिंग नहीं है')}</h3><p>${tr('Your booking requests will appear here.','आपके बुकिंग अनुरोध यहां दिखेंगे।')}</p><button class="primary" onclick="go('events')">${tr('Browse Events','इवेंट देखें')}</button></div>`}`;
-if(page==='profile') a.innerHTML=`<div class="card" style="text-align:center;padding:25px"><div style="font-size:45px">♙</div><h2>${tr('Vendor Profile','वेंडर प्रोफाइल')}</h2><p class="muted">${tr('Demo profile – phone OTP login will be connected in the next development phase.','डेमो प्रोफाइल – मोबाइल OTP लॉगिन अगले चरण में जोड़ा जाएगा।')}</p><label>${tr('Mobile number','मोबाइल नंबर')}</label><input placeholder="+91 XXXXX XXXXX" inputmode="tel"><div class="notice">${tr('This preview does not send OTP or store account details.','इस प्रीव्यू में OTP नहीं भेजा जाता और अकाउंट विवरण सेव नहीं होते।')}</div></div>`;
+if(page==='profile') a.innerHTML=`<div class="card" style="text-align:center;padding:25px"><div style="font-size:45px">♙</div><h2>${tr('Vendor Profile','वेंडर प्रोफाइल')}</h2><p class="muted">${tr('if(page==='profile') a.innerHTML=`
+<div class="card">
+  <div style="font-size:40px;text-align:center">♙</div>
+  <h2>Vendor Login / वेंडर लॉगिन</h2>
+
+  <label>Mobile Number / मोबाइल नंबर</label>
+  <input id="vendorPhone" type="tel" placeholder="+91XXXXXXXXXX">
+
+  <div id="recaptcha-container"></div>
+
+  <button class="primary" onclick="sendVendorOtp()" style="width:100%;margin-top:12px">
+    Send OTP / OTP भेजें
+  </button>
+
+  <div id="otpSection" class="hidden">
+    <label>Enter OTP / OTP डालें</label>
+    <input id="vendorOtp" type="text" maxlength="6" inputmode="numeric">
+
+    <button class="primary" onclick="verifyVendorOtp()" style="width:100%;margin-top:12px">
+      Verify OTP / OTP सत्यापित करें
+    </button>
+  </div>
+
+  <p id="otpMessage" class="notice"></p>
+</div>`;.','डेमो प्रोफाइल – मोबाइल OTP लॉगिन अगले चरण में जोड़ा जाएगा।')}</p><label>${tr('Mobile number','मोबाइल नंबर')}</label><input placeholder="+91 XXXXX XXXXX" inputmode="tel"><div class="notice">${tr('This preview does not send OTP or store account details.','इस प्रीव्यू में OTP नहीं भेजा जाता और अकाउंट विवरण सेव नहीं होते।')}</div></div>`;
 }
 function details(id){
 let e=events.find(x=>x.id===id);page='detail';document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
