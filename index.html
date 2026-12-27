@@ -71,7 +71,6 @@ if(page==='events') a.innerHTML=`<h2>${tr('Upcoming Events','आगामी इ
 if(page==='bookings') a.innerHTML=`<h2>${tr('My Booking Requests','मेरे बुकिंग अनुरोध')}</h2>${bookings.length?bookings.map(b=>`<div class="card"><b>${b.event}</b><p class="meta">${tr('Stall','स्टॉल')} ${b.stall} · ${b.id}</p><p>${tr('Total','कुल')}: ₹${b.total} · ${tr('50% advance after approval','मंजूरी के बाद 50% एडवांस')}: ₹${b.advance}</p><span class="badge">${tr('Pending Admin Approval','एडमिन की मंजूरी लंबित')}</span></div>`).join(''):`<div class="empty">▣<h3>${tr('No booking requests yet','अभी कोई बुकिंग नहीं है')}</h3><p>${tr('Your booking requests will appear here.','आपके बुकिंग अनुरोध यहां दिखेंगे।')}</p><button class="primary" onclick="go('events')">${tr('Browse Events','इवेंट देखें')}</button></div>`}`;
 if(page==='profile') a.innerHTML=`
 <div class="card">
-  <div style="font-size:40px;text-align:center">♙</div>
   <h2>Vendor Login / वेंडर लॉगिन</h2>
 
   <label>Mobile Number / मोबाइल नंबर</label>
@@ -79,7 +78,7 @@ if(page==='profile') a.innerHTML=`
 
   <div id="recaptcha-container"></div>
 
-  <button class="primary" onclick="sendVendorOtp()" style="width:100%;margin-top:12px">
+  <button class="primary" onclick="sendVendorOtp()">
     Send OTP / OTP भेजें
   </button>
 
@@ -87,11 +86,13 @@ if(page==='profile') a.innerHTML=`
     <label>Enter OTP / OTP डालें</label>
     <input id="vendorOtp" type="text" maxlength="6" inputmode="numeric">
 
-    <button class="primary" onclick="verifyVendorOtp()" style="width:100%;margin-top:12px">
+    <button class="primary" onclick="verifyVendorOtp()">
       Verify OTP / OTP सत्यापित करें
     </button>
   </div>
 
+  <p id="otpMessage" class="notice"></p>
+</div>`;
   <p id="otpMessage" class="notice"></p>
 </div>`;
   <div class="card">
