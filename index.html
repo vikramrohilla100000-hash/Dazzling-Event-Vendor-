@@ -100,4 +100,21 @@ go('bookings');alert(tr('Demo request added. No real booking has been sent to Da
 }
 render();
 </script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDcitpFdJazX2A6s_yzzKDmUpTLngGBhHc",
+    authDomain: "dazzling-event-vendor.firebaseapp.com",
+    projectId: "dazzling-event-vendor",
+    appId: "1:172045066856:web:a674fb8238e363b23491dd"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  window.firebaseAuth = auth;
+  console.log("Firebase Connected");
+</script>
 </body></html>
