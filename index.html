@@ -73,19 +73,25 @@ if(page==='profile') a.innerHTML=`
 <div class="card">
   <div style="font-size:40px;text-align:center">♙</div>
   <h2>Vendor Login / वेंडर लॉगिन</h2>
+
   <label>Mobile Number / मोबाइल नंबर</label>
   <input id="vendorPhone" type="tel" placeholder="+91XXXXXXXXXX">
+
   <div id="recaptcha-container"></div>
+
   <button class="primary" onclick="sendVendorOtp()" style="width:100%;margin-top:12px">
     Send OTP / OTP भेजें
   </button>
+
   <div id="otpSection" class="hidden">
     <label>Enter OTP / OTP डालें</label>
     <input id="vendorOtp" type="text" maxlength="6" inputmode="numeric">
+
     <button class="primary" onclick="verifyVendorOtp()" style="width:100%;margin-top:12px">
       Verify OTP / OTP सत्यापित करें
     </button>
   </div>
+
   <p id="otpMessage" class="notice"></p>
 </div>`;
   <div class="card">
