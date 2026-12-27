@@ -38,7 +38,22 @@ input{width:100%;padding:13px;border:1px solid #d9cfbd;border-radius:10px;font-s
 .hidden{display:none!important}.empty{text-align:center;padding:35px 10px;color:#777}
 footer{text-align:center;color:#8b8377;font-size:11px;margin:25px 0}
 </style>
+  
 </head>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDcitpFdJazX2A6s_yzzKDmUpTLngGBhHc",
+    authDomain: "dazzling-event-vendor.firebaseapp.com",
+    projectId: "dazzling-event-vendor",
+    appId: "1:172045066856:web:a674fb8238e363b23491dd"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+</script>
 <body>
 <header>
 <img src="https://raw.githubusercontent.com/vikramrohilla100000-hash/Dazzling-Event-Vendor-/main/dazzling-events-logo.jpg" alt="Dazzling Events logo">
