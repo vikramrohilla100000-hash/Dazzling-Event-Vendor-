@@ -7,8 +7,14 @@ import {
   where
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
+
 export async function getEvents() {
+  console.log("Firebase User:", auth.currentUser?.uid);
+  console.log("Reading Collection: Event");
+
   const result = await getDocs(collection(db, "Event"));
+
+  console.log("Events Found:", result.size);
 
   return result.docs.map(item => ({
     id: item.id,
