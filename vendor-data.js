@@ -1,4 +1,4 @@
-import { db } from "./firebase-config.js";
+import { auth } from "./firebase-config.js";
 
 import {
   collection,
@@ -38,9 +38,13 @@ export async function getStalls(eventName) {
 
 // Vendor की अपनी Bookings
 export async function getMyBookings() {
+  const user = auth.currentUser;
+
+  if (!user) throw new Error("Login required");
+
   const q = query(
     collection(db, "bookings"),
-    where("Vendor Name", "==", "Test Vendor")
+    where("Vendor UID", "==", user.uid)
   );
 
   const result = await getDocs(q);
