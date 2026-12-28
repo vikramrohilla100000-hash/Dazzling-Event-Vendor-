@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17130e">
+<title>DAZZLING EVENTS VENDOR</title>
+<style>
+:root{--gold:#d9ad55;--dark:#17130e;--cream:#fbf7ee;--muted:#756b5d;--line:#e8dfd0;--green:#287a4b;--red:#a33b32}
+*{box-sizing:border-box}body{margin:0;background:#f5f1e8;color:var(--dark);font-family:Arial,sans-serif}
+header{background:var(--dark);color:white;padding:18px 16px;border-bottom:4px solid var(--gold)}
+.brand{font-weight:800;letter-spacing:1px;font-size:19px}.sub{font-size:12px;color:#e5d3aa;margin-top:5px}
+main{max-width:760px;margin:18px auto;padding:0 12px 90px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #21170b0a}
+h2{font-size:19px;margin:0 0 12px}h3{margin:0 0 8px;font-size:16px}
+p{line-height:1.45}.muted{color:var(--muted);font-size:13px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #d8cfbf;border-radius:9px;font-size:16px;background:#fff}
+button{border:0;border-radius:9px;padding:12px 15px;background:var(--dark);color:white;font-weight:700;font-size:14px;cursor:pointer}
+button.gold{background:var(--gold);color:#21180a}button.secondary{background:#eee7da;color:#302719}button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;gap:5px;padding:8px;z-index:5}
+nav button{flex:1;max-width:180px;padding:11px 4px;font-size:12px;background:#eee7da;color:#302719}
+nav button.active{background:var(--dark);color:white}
+.hidden{display:none!important}.notice{padding:10px;border-radius:8px;background:#fff4d9;color:#5c4313;font-size:13px}
+.success{color:var(--green)}.error{color:var(--red)}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#eee7da;font-size:11px;margin:3px}
+.stall{border:1px solid var(--line);border-radius:10px;padding:12px;margin:9px 0}
+.stall button{margin:5px 4px 0 0}.available{background:#e4f3e8;color:#205d39}.busy{background:#f4e5e2;color:#87342c}
+#message{position:sticky;top:0;z-index:4}
+.small{font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="brand">DAZZLING EVENTS</div><div class="sub">VENDOR BOOKING PORTAL</div></header>
+<main>
+<div id="message"></div>
+
+<section id="loginView" class="card">
+<h2>Vendor Login / वेंडर लॉगिन</h2>
+<p class="muted">अपने मोबाइल नंबर से OTP द्वारा लॉगिन करें। भारत के नंबर के लिए +91 सहित नंबर लिखें।</p>
+<label>Mobile Number</label><input id="phone" type="tel" placeholder="+91 9999999999" autocomplete="tel">
+<div id="recaptcha-container" style="margin:12px 0"></div>
+<button id="sendOtp" class="gold">Send OTP / OTP भेजें</button>
+<div id="otpArea" class="hidden">
+<label>Enter OTP</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="6 digit OTP">
+<button id="verifyOtp">Verify OTP / सत्यापित करें</button>
+</div>
+<p class="muted small">यदि OTP न आए तो Firebase Authentication में Phone provider, authorized domain और billing/SMS setup जाँचें। Firebase test phone number भी इस्तेमाल किया जा सकता है।</p>
+</section>
+
+<section id="profileView" class="card hidden">
+<h2>Vendor Profile / वेंडर प्रोफाइल</h2>
+<label>Vendor Name</label><input id="vendorName" placeholder="अपना नाम">
+<label>Business Name</label><input id="businessName" placeholder="व्यवसाय का नाम">
+<label>Mobile Number</label><input id="profileMobile" readonly>
+<button id="saveProfile" class="gold">Save Profile / प्रोफाइल सेव करें</button>
+</section>
+
+<section id="appView" class="hidden">
+<div class="card">
+<h2 id="welcome">Welcome</h2>
+<p class="muted">अपने इवेंट चुनें, स्टॉल की उपलब्धता देखें और बुकिंग रिक्वेस्ट भेजें।</p>
+<div class="row"><button id="refreshEvents" class="gold">Refresh Events</button><button id="logout" class="secondary">Logout</button></div>
+</div>
+<div id="eventsArea"></div>
+<div id="bookingsArea" class="card"><h2>My Bookings / मेरी बुकिंग</h2><div id="myBookings"></div></div>
+<div class="card"><h2>Profile / प्रोफाइल</h2><div id="profileSummary" class="muted"></div></div>
+</section>
+</main>
+<nav id="bottomNav" class="hidden">
+<button id="navEvents" class="active">Events</button>
+<button id="navBookings">My Bookings</button>
+<button id="navProfile">Profile</button>
+</nav>
+
+<script type="module">
+import {auth, db} from "./firebase-config.js";
+import {sendVendorOTP, verifyVendorOTP} from "./vendor-auth.js";
+import {saveVendorProfile} from "./vendor-profile.js";
+import {getEvents, getStalls, getMyBookings} from "./vendor-data.js";
+import {requestStallBooking} from "./vendor-booking.js";
+import {onAuthStateChanged, signOut} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import {collection, query, where, getDocs} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const $ = id => document.getElementById(id);
+let currentProfile = null;
+let currentEvents = [];
+
+function msg(text, type="notice"){
+  $("message").innerHTML = text ? `<div class="card ${type}">${text}</div>` : "";
+}
+function show(view){
+  ["loginView","profileView","appView"].forEach(id=>$(id).classList.toggle("hidden",id!==view));
+  $("bottomNav").classList.toggle("hidden",view!=="appView");
+}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+$("sendOtp").onclick = async()=>{
+  try{
+    const phone=$("phone").value.trim();
+    if(!/^\+\d{10,15}$/.test(phone)) throw new Error("मोबाइल नंबर +91 के साथ लिखें, जैसे +919999999999");
+    $("sendOtp").disabled=true;
+    await sendVendorOTP(phone);
+    $("otpArea").classList.remove("hidden");
+    msg("OTP भेज दिया गया है।");
+  }catch(e){msg(esc(e.message||e),"error");}
+  finally{$("sendOtp").disabled=false;}
+};
+$("verifyOtp").onclick = async()=>{
+  try{
+    const user=await verifyVendorOTP($("otp").value.trim());
+    $("profileMobile").value=user.phoneNumber||$("phone").value.trim();
+    await routeUser(user);
+  }catch(e){msg(esc(e.message||e),"error");}
+};
+async function routeUser(user){
+  try{
+    const q=query(collection(db,"vendors"),where("authUid","==",user.uid));
+    const snap=await getDocs(q);
+    if(snap.empty){$("profileMobile").value=user.phoneNumber||"";show("profileView");}
+    else{
+      currentProfile={id:snap.docs[0].id,...snap.docs[0].data()};
+      await showDashboard();
+    }
+  }catch(e){msg("Vendor profile पढ़ने में समस्या: "+esc(e.message),"error");}
+}
+$("saveProfile").onclick=async()=>{
+  try{
+    const name=$("vendorName").value.trim(), business=$("businessName").value.trim();
+    if(!name||!business) throw new Error("Vendor Name और Business Name भरें।");
+    await saveVendorProfile(name,business,$("profileMobile").value);
+    await routeUser(auth.currentUser);
+    msg("प्रोफाइल सेव हो गई।","success");
+  }catch(e){msg(esc(e.message||e),"error");}
+};
+async function showDashboard(){
+  show("appView");
+  const name=currentProfile?.["Vendor Name"]||auth.currentUser?.displayName||"Vendor";
+  $("welcome").textContent="Welcome, "+name;
+  $("profileSummary").textContent=(currentProfile?.["Vendor Name"]||"")+" | "+(currentProfile?.["Business Name"]||"")+" | "+(currentProfile?.["MOBILE"]||"");
+  await loadEvents(); await loadBookings();
+}
+async function loadEvents(){
+  try{
+    currentEvents=await getEvents();
+    const area=$("eventsArea"); area.innerHTML="<div class='card'><h2>Available Events / उपलब्ध इवेंट</h2></div>";
+    if(!currentEvents.length){area.innerHTML+="<div class='card muted'>अभी कोई Active Event उपलब्ध नहीं है।</div>";return;}
+    for(const ev of currentEvents){
+      const box=document.createElement("div");box.className="card";
+      box.innerHTML=`<h2>${esc(ev["Event Name"])}</h2><p>${esc(ev.Venue||"")}<br>${esc(ev["Event Date"]||"")}</p><button class="gold">View Stalls / स्टॉल देखें</button><div class="stallList"></div>`;
+      box.querySelector("button").onclick=()=>loadStalls(ev,box.querySelector(".stallList"));
+      area.appendChild(box);
+    }
+  }catch(e){msg("Events लोड नहीं हुए: "+esc(e.message),"error");}
+}
+async function loadStalls(ev,target){
+  target.innerHTML="<p class='muted'>Loading...</p>";
+  try{
+    const stalls=await getStalls(ev["Event Name"]);
+    target.innerHTML="";
+    if(!stalls.length){target.textContent="इस इवेंट के लिए स्टॉल अभी उपलब्ध नहीं हैं।";return;}
+    stalls.forEach(s=>{
+      const status=String(s.Status||"").trim();
+      const isSplit=s.stallType==="split";
+      const card=document.createElement("div");card.className="stall";
+      const title=esc(s["Stall Number"]||s.id);
+      const price=Number(s.Price||0);
+      card.innerHTML=`<h3>Stall ${title}</h3><p class="muted">Size: ${esc(s.stallSize||"")} | Price: ₹${esc(s.Price||"")}</p>`;
+      const addChoice=(part,label,available,amount)=>{
+        const b=document.createElement("button");
+        b.textContent=label+" — ₹"+amount;
+        b.className=available?"available":"busy";
+        b.disabled=!available;
+        b.onclick=()=>book(s,ev,part,amount);
+        card.appendChild(b);
+      };
+      const a=String(s.halfAStatus||"Available").trim(), b=String(s.halfBStatus||"Available").trim();
+      const wholeAvailable=status==="Available" && a==="Available" && b==="Available";
+      if(isSplit){
+        addChoice("Full","Full 10×10",wholeAvailable,price);
+        addChoice("Half-A","Half A 10×5",status==="Available" && a==="Available",Math.ceil(price/2));
+        addChoice("Half-B","Half B 10×5",status==="Available" && b==="Available",Math.ceil(price/2));
+      }else{
+        addChoice("Full","Book Stall",status==="Available",price);
+      }
+      target.appendChild(card);
+    });
+  }catch(e){target.textContent="Stalls लोड नहीं हुए: "+e.message;}
+}
+async function book(stall,ev,part,amount){
+  if(!confirm(`क्या आप ${stall["Stall Number"]} (${part}) की ₹${amount} की booking request भेजना चाहते हैं?`))return;
+  try{
+    await requestStallBooking(stall.id,ev["Event Name"],part,amount);
+    msg("Booking request भेज दी गई है। Admin approval के बाद status अपडेट होगा।","success");
+    await loadStalls(ev,targetForStallEvent(ev)); await loadBookings();
+  }catch(e){msg(esc(e.message||e),"error");}
+}
+function targetForStallEvent(ev){
+  const cards=[...$("eventsArea").children];
+  const card=cards.find(c=>c.querySelector("h2")?.textContent===ev["Event Name"]);
+  return card?.querySelector(".stallList")||document.createElement("div");
+}
+async function loadBookings(){
+  try{
+    const rows=await getMyBookings();
+    $("myBookings").innerHTML=rows.length?rows.map(b=>`<div class="stall"><b>${esc(b["Event Name"])}</b><br>Stall: ${esc(b["Stall Number"])} (${esc(b.stallPart||"Full")})<br>Amount: ₹${esc(b["Booking Amount"])}<br>Status: <span class="pill">${esc(b["Booking Status"])}</span><span class="pill">${esc(b.paymentStatus||"")}</span></div>`).join(""):"अभी कोई बुकिंग नहीं है।";
+  }catch(e){$("myBookings").textContent="Bookings लोड नहीं हुईं: "+e.message;}
+}
+$("refreshEvents").onclick=()=>{loadEvents();loadBookings();};
+$("logout").onclick=async()=>{await signOut(auth);currentProfile=null;show("loginView");msg("आप लॉगआउट हो गए हैं।");};
+$("navEvents").onclick=()=>{ $("eventsArea").scrollIntoView({behavior:"smooth"}); };
+$("navBookings").onclick=()=>{ $("bookingsArea").scrollIntoView({behavior:"smooth"}); };
+$("navProfile").onclick=()=>{ $("profileSummary").parentElement.scrollIntoView({behavior:"smooth"}); };
+
+onAuthStateChanged(auth,async user=>{
+  if(user){$("profileMobile").value=user.phoneNumber||"";await routeUser(user);}
+  else show("loginView");
+});
+</script>
+</body>
+</html>
