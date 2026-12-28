@@ -24,7 +24,7 @@ export async function getEvents() {
 
 export async function getStalls(eventName) {
   const q = query(
-    collection(db, "stalls"),
+    collection(db, "Stalls"),
     where("Event Name", "==", eventName)
   );
 
