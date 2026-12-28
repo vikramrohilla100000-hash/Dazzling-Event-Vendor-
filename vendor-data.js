@@ -9,10 +9,21 @@ import {
 
 // सभी Active Events
 export async function getEvents() {
-  const q = query(
-    collection(db, "events"),
-    where("Status", "==", "Active")
+  const result = await getDocs(collection(db, "events"));
+
+  console.log("Firebase में कुल Events:", result.size);
+
+  const events = result.docs.map(item => ({
+    id: item.id,
+    ...item.data()
+  }));
+
+  console.log("Firebase Events Data:", events);
+
+  return events.filter(event =>
+    String(event.Status || "").trim() === "Active"
   );
+}
 
   const result = await getDocs(q);
 
