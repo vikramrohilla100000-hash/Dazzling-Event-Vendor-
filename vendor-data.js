@@ -11,12 +11,18 @@ import {
 
 // सभी Active Events
 export async function getEvents() {
-  const eventRef = doc(
-    db,
-    "events",
-    "UREjJzoe3xRlraaYHdg7"
+  const q = query(
+    collection(db, "events"),
+    where("Status", "==", "Active")
   );
 
+  const result = await getDocs(q);
+
+  return result.docs.map(doc => ({
+    id: doc.id,
+    ...doc.data()
+  }));
+}
   const result = await getDoc(eventRef);
 
   console.log(
