@@ -29,7 +29,7 @@ export async function requestStallBooking(
 
     const stall = stallSnap.data();
 
-    if (stall["Status"] !== "Available") {
+    if (String(stall["Status"] || "").trim() !== "Available") {
       throw new Error("यह Stall उपलब्ध नहीं है");
     }
 
