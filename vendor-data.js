@@ -7,7 +7,7 @@ import {
   where
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-export async function getEvent() {
+export async function getEvents() {
   const result = await getDocs(collection(db, "Event"));
 
   return result.docs.map(item => ({
