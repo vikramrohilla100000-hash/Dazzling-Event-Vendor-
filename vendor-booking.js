@@ -1,3 +1,4 @@
+
 import { auth, db } from "./firebase-config.js";
 
 import {
@@ -21,6 +22,7 @@ export async function requestStallBooking(
   const bookingRef = doc(collection(db, "bookings"));
 
   return await runTransaction(db, async (transaction) => {
+
     const stallSnap = await transaction.get(stallRef);
 
     if (!stallSnap.exists()) {
@@ -29,52 +31,58 @@ export async function requestStallBooking(
 
     const stall = stallSnap.data();
 
-    if (String(stall["Status"] || "").trim() !== "Available") {
+    const status = String(stall["Status"] || "").trim();
+    const stallType = String(stall["StallType"] || stall.stallType || "").trim().toLowerCase();
+
+    const halfA = String(stall["Half A"] || stall.halfAStatus || "").trim();
+    const halfB = String(stall["Half B"] || stall.halfBStatus || "").trim();
+
+    if (status !== "Available") {
       throw new Error("यह Stall उपलब्ध नहीं है");
     }
 
     if (stallPart === "Full") {
+
       if (
-        stall.halfAStatus === "Pending" ||
-        stall.halfBStatus === "Pending" ||
-        stall.halfAStatus === "Booked" ||
-        stall.halfBStatus === "Booked"
+        halfA === "Pending" || halfA === "Booked" ||
+        halfB === "Pending" || halfB === "Booked"
       ) {
         throw new Error("Stall का आधा हिस्सा पहले से बुक है");
       }
 
-      transaction.update(stallRef, {
-        "Status": "Pending",
-        halfAStatus: "Pending",
-        halfBStatus: "Pending"
-      });
-    } 
-    
-    else if (stallPart === "Half-A" || stallPart === "Half-B") {
-      if (stall.stallType !== "split") {
-        throw new Error("यह Stall विभाजित नहीं है");
+      const updateData = { "Status": "Pending" };
+
+      if (stallType === "split") {
+        updateData["Half A"] = "Pending";
+        updateData["Half B"] = "Pending";
       }
 
-      const field = stallPart === "Half-A"
-        ? "halfAStatus"
-        : "halfBStatus";
+      transaction.update(stallRef, updateData);
 
-      if (stall[field] !== "Available") {
+    } else if (stallPart === "Half-A" || stallPart === "Half-B") {
+
+      if (stallType !== "split") {
+        throw new Error("यह Stall Split नहीं है");
+      }
+
+      const field = stallPart === "Half-A" ? "Half A" : "Half B";
+      const partStatus = field === "Half A" ? halfA : halfB;
+
+      if (partStatus !== "Available") {
         throw new Error("यह हिस्सा उपलब्ध नहीं है");
       }
 
       transaction.update(stallRef, {
         [field]: "Pending"
       });
-    } 
-    
-    else {
+
+    } else {
       throw new Error("गलत Stall विकल्प");
     }
 
     transaction.set(bookingRef, {
       "Event Name": eventName,
-      "Stall Number": stall["Stall Number"],
+      "Stall Number": stall["Stall Number"] || "",
       "Vendor UID": user.uid,
       "Booking Amount": String(amount),
       "Advance Payment": "0",
