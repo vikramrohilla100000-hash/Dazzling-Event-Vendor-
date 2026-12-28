@@ -14,7 +14,9 @@ export async function sendVendorOTP(phoneNumber) {
       recaptchaVerifier = new RecaptchaVerifier(
         auth,
         "recaptcha-container",
-        { size: "normal" }
+        {
+          size: "normal"
+        }
       );
     }
 
@@ -27,8 +29,18 @@ export async function sendVendorOTP(phoneNumber) {
     );
 
     return true;
+
   } catch (error) {
-    console.error(error);
+    console.error("OTP Error:", error);
+
+    if (recaptchaVerifier) {
+      try {
+        await recaptchaVerifier.clear();
+      } catch (e) {}
+
+      recaptchaVerifier = null;
+    }
+
     throw error;
   }
 }
@@ -39,5 +51,6 @@ export async function verifyVendorOTP(otp) {
   }
 
   const result = await confirmationResult.confirm(otp);
+
   return result.user;
 }
