@@ -162,6 +162,7 @@ $("saveProfile").onclick = async () => {
 $("loadEvents").onclick = async () => {
   try {
     const events = await getEvents();
+   $("events").innerHTML = "Firebase से Events लोड हो रहे हैं...";
    console.log("EVENT DATA:", events);
     $("events").innerHTML = "";
 
