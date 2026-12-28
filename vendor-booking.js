@@ -17,7 +17,7 @@ export async function requestStallBooking(
 
   if (!user) throw new Error("पहले Login करें");
 
-  const stallRef = doc(db, "stalls", stallId);
+  const stallRef = doc(db, "Stalls", stallId);
   const bookingRef = doc(collection(db, "bookings"));
 
   return await runTransaction(db, async (transaction) => {
