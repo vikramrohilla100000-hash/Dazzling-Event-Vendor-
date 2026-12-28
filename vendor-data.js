@@ -7,20 +7,11 @@ import {
   where
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-// सभी Active Events
 export async function getEvents() {
-  const result = await getDocs(collection(db, "events"));
-
-  console.log("Firebase में कुल Events:", result.size);
-
-  const events = result.docs.map(item => ({
-    id: item.id,
-    ...item.data()
-  }));
-
-  console.log("Firebase Events Data:", events);
-
-  return events;
+  const q = query(
+    collection(db, "events"),
+    where("Status", "==", "Active")
+  );
 
   const result = await getDocs(q);
 
@@ -30,7 +21,6 @@ export async function getEvents() {
   }));
 }
 
-// किसी Event के सभी Stalls
 export async function getStalls(eventName) {
   const q = query(
     collection(db, "stalls"),
@@ -45,7 +35,6 @@ export async function getStalls(eventName) {
   }));
 }
 
-// Vendor की अपनी Bookings
 export async function getMyBookings() {
   const user = auth.currentUser;
 
