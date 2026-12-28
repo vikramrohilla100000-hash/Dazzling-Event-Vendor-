@@ -3,16 +3,38 @@ import {
   collection,
   getDocs,
   query,
+  where,
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import {
+  collection,
+  getDocs,
+  query,
   where
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 // सभी Active Events
 export async function getEvents() {
-  const q = query(
-    collection(db, "events"),
-    where("Status", "==", "Active")
+  const eventRef = doc(
+    db,
+    "events",
+    "UREjJzoe3xRlraaYHdg7"
   );
 
+  const result = await getDoc(eventRef);
+
+  console.log("DIRECT EVENT CHECK:", result.exists(), result.data());
+
+  if (!result.exists()) {
+    return [];
+  }
+
+  return [{
+    id: result.id,
+    ...result.data()
+  }];
+}
   const result = await getDocs(q);
   return result.docs.map(doc => ({
     id: doc.id,
