@@ -8,11 +8,13 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 export async function getEvents() {
-  const q = query(
-    collection(db, "events"),
-    where("Status", "==", "Active")
-  );
+  const result = await getDocs(collection(db, "events"));
 
+  return result.docs.map(item => ({
+    id: item.id,
+    ...item.data()
+  }));
+}
   const result = await getDocs(q);
 
   return result.docs.map(item => ({
