@@ -1,0 +1,52 @@
+import { db } from "./firebase-config.js";
+
+import {
+  collection,
+  getDocs,
+  query,
+  where
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+// सभी Active Events
+export async function getEvents() {
+  const q = query(
+    collection(db, "events"),
+    where("Status", "==", "Active")
+  );
+
+  const result = await getDocs(q);
+  return result.docs.map(doc => ({
+    id: doc.id,
+    ...doc.data()
+  }));
+}
+
+// किसी Event के सभी Stalls
+export async function getStalls(eventName) {
+  const q = query(
+    collection(db, "stalls"),
+    where("Event Name", "==", eventName)
+  );
+
+  const result = await getDocs(q);
+
+  return result.docs.map(doc => ({
+    id: doc.id,
+    ...doc.data()
+  }));
+}
+
+// Vendor की अपनी Bookings
+export async function getMyBookings() {
+  const q = query(
+    collection(db, "bookings"),
+    where("Vendor Name", "==", "Test Vendor")
+  );
+
+  const result = await getDocs(q);
+
+  return result.docs.map(doc => ({
+    id: doc.id,
+    ...doc.data()
+  }));
+}
