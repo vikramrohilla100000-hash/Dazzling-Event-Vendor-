@@ -1,3 +1,4 @@
+
 import { auth, db } from "./firebase-config.js";
 
 import {
@@ -9,13 +10,6 @@ import {
 
 export async function getEvents() {
   const result = await getDocs(collection(db, "events"));
-
-  return result.docs.map(item => ({
-    id: item.id,
-    ...item.data()
-  }));
-}
-  const result = await getDocs(q);
 
   return result.docs.map(item => ({
     id: item.id,
