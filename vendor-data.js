@@ -1,4 +1,5 @@
 import { auth, db } from "./firebase-config.js";
+
 import {
   collection,
   getDocs,
@@ -6,12 +7,6 @@ import {
   where,
   doc,
   getDoc
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-import {
-  collection,
-  getDocs,
-  query,
-  where
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 // सभी Active Events
@@ -24,22 +19,26 @@ export async function getEvents() {
 
   const result = await getDoc(eventRef);
 
-  console.log("DIRECT EVENT CHECK:", result.exists(), result.data());
+  console.log(
+    "DIRECT EVENT CHECK:",
+    result.exists(),
+    result.data()
+  );
 
- if (!result.exists()) {
-  throw new Error("Document ID नहीं मिला: UREjJzoe3xRlraaYHdg7");
-}
+  if (!result.exists()) {
+    throw new Error("Firebase में Event Document नहीं मिला।");
+  }
+
+  const event = result.data();
+
+  if (event.Status !== "Active") {
+    throw new Error("इस Event का Status Active नहीं है।");
+  }
 
   return [{
     id: result.id,
-    ...result.data()
+    ...event
   }];
-}
-  const result = await getDocs(q);
-  return result.docs.map(doc => ({
-    id: doc.id,
-    ...doc.data()
-  }));
 }
 
 // किसी Event के सभी Stalls
@@ -61,7 +60,9 @@ export async function getStalls(eventName) {
 export async function getMyBookings() {
   const user = auth.currentUser;
 
-  if (!user) throw new Error("Login required");
+  if (!user) {
+    throw new Error("Login required");
+  }
 
   const q = query(
     collection(db, "bookings"),
