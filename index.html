@@ -162,6 +162,7 @@ $("saveProfile").onclick = async () => {
 $("loadEvents").onclick = async () => {
   try {
     const events = await getEvents();
+   console.log("EVENT DATA:", events);
     $("events").innerHTML = "";
 
     if(!events.length){
