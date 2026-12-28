@@ -26,9 +26,9 @@ export async function getEvents() {
 
   console.log("DIRECT EVENT CHECK:", result.exists(), result.data());
 
-  if (!result.exists()) {
-    return [];
-  }
+ if (!result.exists()) {
+  throw new Error("Document ID नहीं मिला: UREjJzoe3xRlraaYHdg7");
+}
 
   return [{
     id: result.id,
