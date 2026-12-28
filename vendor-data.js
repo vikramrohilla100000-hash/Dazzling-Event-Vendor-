@@ -4,9 +4,7 @@ import {
   collection,
   getDocs,
   query,
-  where,
-  doc,
-  getDoc
+  where
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 // सभी Active Events
@@ -18,33 +16,10 @@ export async function getEvents() {
 
   const result = await getDocs(q);
 
-  return result.docs.map(doc => ({
-    id: doc.id,
-    ...doc.data()
+  return result.docs.map(item => ({
+    id: item.id,
+    ...item.data()
   }));
-}
-  const result = await getDoc(eventRef);
-
-  console.log(
-    "DIRECT EVENT CHECK:",
-    result.exists(),
-    result.data()
-  );
-
-  if (!result.exists()) {
-    throw new Error("Firebase में Event Document नहीं मिला।");
-  }
-
-  const event = result.data();
-
-  if (event.Status !== "Active") {
-    throw new Error("इस Event का Status Active नहीं है।");
-  }
-
-  return [{
-    id: result.id,
-    ...event
-  }];
 }
 
 // किसी Event के सभी Stalls
@@ -56,9 +31,9 @@ export async function getStalls(eventName) {
 
   const result = await getDocs(q);
 
-  return result.docs.map(doc => ({
-    id: doc.id,
-    ...doc.data()
+  return result.docs.map(item => ({
+    id: item.id,
+    ...item.data()
   }));
 }
 
@@ -77,8 +52,8 @@ export async function getMyBookings() {
 
   const result = await getDocs(q);
 
-  return result.docs.map(doc => ({
-    id: doc.id,
-    ...doc.data()
+  return result.docs.map(item => ({
+    id: item.id,
+    ...item.data()
   }));
 }
