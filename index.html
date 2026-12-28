@@ -1,101 +1,294 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17130e">
 <title>DAZZLING EVENTS VENDOR</title>
+
 <style>
-:root{--gold:#d9ad55;--dark:#17130e;--cream:#fbf7ee;--ink:#211d17;--muted:#766f63;--green:#267447;--red:#a43a2f}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);font-family:Arial,sans-serif;color:var(--ink)}
-header{background:var(--dark);color:#f4d58f;padding:13px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
-.logo{width:43px;height:43px;border-radius:10px;background:#fff;object-fit:contain}.brand{font-weight:800;letter-spacing:.7px;font-size:14px}.brand small{display:block;font-size:10px;letter-spacing:2px;margin-top:3px}
-button{border:0;border-radius:11px;padding:11px 14px;font-weight:700;cursor:pointer}.lang{margin-left:auto;background:#332a1c;color:#f4d58f}
-main{padding:16px;max-width:760px;margin:auto;padding-bottom:90px}.hero{background:linear-gradient(135deg,#17130e,#544021);color:white;padding:22px;border-radius:20px;margin:4px 0 20px}.hero h1{font-size:25px;margin:9px 0}.hero p{color:#eee1c8;line-height:1.5}.gold{background:var(--gold);color:#1d170d}.primary{background:#1b1711;color:#f7d88f}.outline{background:#f5ead3;color:#4b3716}.danger{background:#f8e3df;color:#8b2e24}
-.card{background:white;border:1px solid #eee5d5;border-radius:16px;padding:15px;margin:12px 0;box-shadow:0 3px 12px #392a100b}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px;gap:8px}h2{font-size:19px;margin:0}h3{margin:5px 0}.muted{color:var(--muted);font-size:13px}.meta{font-size:13px;color:#625b50;line-height:1.8}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e8dfd0;display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:6}
-nav button{background:transparent;color:#655c4f;font-size:11px;padding:7px 9px}nav button.active{color:#8c641e;background:#fbf1dc}
-label{display:block;font-size:13px;font-weight:bold;margin:12px 0 5px}input,select{width:100%;padding:12px;border:1px solid #d9cfbd;border-radius:10px;font-size:15px;background:white}
-.notice{background:#fff2d7;border-radius:12px;padding:12px;font-size:12px;line-height:1.5;color:#644a1b;margin:12px 0}
-.badge{display:inline-block;background:#fff0cf;color:#765016;border-radius:20px;padding:6px 10px;font-size:11px;font-weight:bold}
-.stallgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
-.stall{border:1px solid #e4d8c4;background:white;border-radius:13px;padding:12px;text-align:left;min-height:105px}
-.stall strong{display:block;font-size:16px}.stall small{display:block;color:#71695d;margin-top:5px;line-height:1.4}
-.stall.available{border-color:#79b58e;background:#f1fbf4}.stall.booked{border-color:#d99a91;background:#fff2f0;opacity:.75}.stall.selected{outline:3px solid #d9ad55;background:#fff6e4}
-.subslots{display:flex;gap:6px;margin-top:9px}.subslot{flex:1;border-radius:8px;padding:8px 5px;font-size:11px;text-align:center;background:#edf7ef;color:#205d37;border:1px solid #a8d1b4}.subslot.taken{background:#f9e8e5;color:#9b3429;border-color:#e2b1aa}.subslot.pick{outline:2px solid #b4832d}
-.empty{text-align:center;padding:30px 10px;color:#777}.hidden{display:none!important}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{background:#eee4d2;color:#59431f}.tabs button.active{background:#d9ad55;color:#1d170d}.small{font-size:11px;color:#766f63}footer{text-align:center;color:#8b8377;font-size:11px;margin:25px 0}
-@media(max-width:420px){.stallgrid{grid-template-columns:1fr 1fr}main{padding:12px}}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:18px;
+ background:#17130e;
+ color:#fff;
+ font-family:Arial,sans-serif;
+}
+.container{
+ max-width:500px;
+ margin:25px auto;
+ background:#252017;
+ padding:22px;
+ border-radius:15px;
+}
+h1,h2{text-align:center;color:#d9ad55}
+p{text-align:center;color:#ddd}
+input,button,select{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border-radius:7px;
+ border:1px solid #8d713c;
+ font-size:16px;
+}
+button{
+ background:#d9ad55;
+ color:#17130e;
+ font-weight:bold;
+ border:0;
+}
+button:disabled{opacity:.5}
+.card{
+ background:#352e21;
+ padding:14px;
+ margin:12px 0;
+ border-radius:10px;
+}
+.hidden{display:none}
+.small{font-size:13px;color:#ccc}
 </style>
 </head>
+
 <body>
-<header>
-<img class="logo" src="https://raw.githubusercontent.com/vikramrohilla100000-hash/Dazzling-Event-Vendor-/main/dazzling-events-logo.jpg" alt="Dazzling Events">
-<div class="brand">DAZZLING EVENTS<small>VENDOR BOOKING</small></div>
-<button class="lang" id="langBtn" onclick="toggleLang()">English</button>
-</header>
-<main id="app"></main>
-<nav>
-<button id="nav-home" class="active" onclick="go('home')">⌂<br>Home</button>
-<button id="nav-events" onclick="go('events')">▦<br>Events</button>
-<button id="nav-bookings" onclick="go('bookings')">▣<br>Bookings</button>
-<button id="nav-profile" onclick="go('profile')">♙<br>Profile</button>
-<button id="nav-admin" onclick="go('admin')">⚙<br>Admin</button>
-</nav>
-<script>
-let hindi=true,page='home',selected=null,selectedEvent=null;
-const KEY='dazzling_vendor_demo_v2';
-const starterEvents=[
-{id:'evt1',title:'New Year Celebration',date:'03 January 2027',venue:'Concorde Epitome',area:'Electronic City, Bengaluru',crowd:'2000+ Expected Footfall',time:'11:00 AM – 10:00 PM',
-stalls:[
-{id:'A01',size:'10 × 10 ft canopy',price:10000,mode:'split',halves:[{id:'A01-A',label:'Half A · 10 × 5 ft',price:5000,status:'available',vendor:''},{id:'A01-B',label:'Half B · 10 × 5 ft',price:5000,status:'available',vendor:''}]},
-{id:'A02',size:'10 × 10 ft canopy',price:10000,mode:'full',halves:[]},
-{id:'A03',size:'10 × 10 ft canopy',price:12000,mode:'split',halves:[{id:'A03-A',label:'Half A · 10 × 5 ft',price:6000,status:'available',vendor:''},{id:'A03-B',label:'Half B · 10 × 5 ft',price:6000,status:'available',vendor:''}]},
-{id:'B01',size:'10 × 5 ft',price:5000,mode:'full',halves:[]},
-{id:'B02',size:'10 × 5 ft',price:5000,mode:'full',halves:[]}
-]},
-{id:'evt2',title:'Pongal Celebration',date:'09 January 2027',venue:'Nambiar Millenia',area:'Sarjapur Road, Bengaluru',crowd:'600+ Premium Flats',time:'11:00 AM – 9:00 PM',
-stalls:[
-{id:'P01',size:'10 × 10 ft canopy',price:9000,mode:'split',halves:[{id:'P01-A',label:'Half A · 10 × 5 ft',price:4500,status:'available',vendor:''},{id:'P01-B',label:'Half B · 10 × 5 ft',price:4500,status:'available',vendor:''}]},
-{id:'P02',size:'10 × 10 ft canopy',price:9000,mode:'full',halves:[]},
-{id:'Q01',size:'10 × 5 ft',price:4500,mode:'full',halves:[]}
-]},
-{id:'evt3',title:'Kite Flying & Sports Day',date:'16 January 2027',venue:'SJR Blue Waters',area:'Haralur, Bengaluru',crowd:'1200+ Premium Flats',time:'11:00 AM – 9:00 PM',
-stalls:[
-{id:'K01',size:'10 × 10 ft canopy',price:10000,mode:'split',halves:[{id:'K01-A',label:'Half A · 10 × 5 ft',price:5000,status:'available',vendor:''},{id:'K01-B',label:'Half B · 10 × 5 ft',price:5000,status:'available',vendor:''}]},
-{id:'K02',size:'10 × 10 ft canopy',price:10000,mode:'full',halves:[]},
-{id:'K03',size:'10 × 5 ft',price:5000,mode:'full',halves:[]}
-]}
-];
-let db=load();
-function load(){try{let x=JSON.parse(localStorage.getItem(KEY));return x&&x.events?x:{events:starterEvents,bookings:[],vendor:null}}catch(e){return{events:starterEvents,bookings:[],vendor:null}}}
-function save(){localStorage.setItem(KEY,JSON.stringify(db))}
-const tr=(en,hi)=>hindi?hi:en;
-function toggleLang(){hindi=!hindi;document.getElementById('langBtn').textContent=hindi?'English':'हिन्दी';render()}
-function go(p){page=p;selected=null;render();document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));let n=document.getElementById('nav-'+p);if(n)n.classList.add('active')}
-function eventCard(e){return `<div class="card"><h3>${e.title}</h3><div class="meta">📅 ${e.date}<br>📍 ${e.venue} · ${e.area}<br>👥 ${e.crowd}<br>◷ ${e.time}</div><div class="row"><span class="muted">${e.stalls.length} ${tr('stall units','स्टॉल यूनिट')}</span><button class="primary" onclick="openEvent('${e.id}')">${tr('View stalls','स्टॉल देखें')}</button></div></div>`}
-function render(){
- const a=document.getElementById('app');
- if(page==='home'){a.innerHTML=`<section class="hero"><div class="small" style="color:#f4d58f">WELCOME TO DAZZLING EVENTS</div><h1>${tr('Your event stall booking desk','आपका इवेंट स्टॉल बुकिंग डेस्क')}</h1><p>${tr('Choose a full canopy or share a 10 × 10 ft canopy with another vendor using two separate 10 × 5 ft halves.','पूरा कैनोपी चुनें या 10 × 10 फीट कैनोपी को दो अलग 10 × 5 फीट हिस्सों में बाँटकर दूसरे वेंडर के साथ साझा करें।')}</p><button class="gold" onclick="go('events')">${tr('EXPLORE EVENTS','इवेंट देखें')} →</button></section><div class="sectionhead"><h2>${tr('Upcoming Events','आगामी इवेंट')}</h2></div>${db.events.map(eventCard).join('')}<div class="notice">${tr('Availability shown here is demo data saved on this device. Connect Firebase before accepting real bookings.','यहाँ दिखाई गई उपलब्धता इस डिवाइस में सेव डेमो डेटा है। वास्तविक बुकिंग लेने से पहले Firebase कनेक्शन जरूरी है।')}</div>`}
- if(page==='events'){a.innerHTML=`<h2>${tr('Upcoming Events','आगामी इवेंट')}</h2><p class="muted">${tr('Select an event to see full and half-stall options.','फुल और हाफ स्टॉल विकल्प देखने के लिए इवेंट चुनें।')}</p>${db.events.map(eventCard).join('')}`}
- if(page==='detail'){let e=db.events.find(x=>x.id===selectedEvent);if(!e){go('events');return}a.innerHTML=`<button class="outline" onclick="go('events')">← ${tr('Back','वापस')}</button><div class="card"><h2>${e.title}</h2><p class="meta">📅 ${e.date}<br>📍 ${e.venue}, ${e.area}<br>◷ ${e.time}<br>👥 ${e.crowd}</p></div><h2>${tr('Choose your stall space','अपनी स्टॉल जगह चुनें')}</h2><div class="notice"><b>${tr('10 × 10 ft canopy sharing','10 × 10 फीट कैनोपी शेयरिंग')}:</b> ${tr('One canopy can be booked by one vendor as FULL 10 × 10 ft, OR by two vendors as HALF A and HALF B (each 10 × 5 ft). When one half is booked, the other half remains available.','एक कैनोपी एक वेंडर को FULL 10 × 10 फीट मिल सकती है, या दो वेंडर HALF A और HALF B (प्रत्येक 10 × 5 फीट) ले सकते हैं। एक हाफ बुक होने पर दूसरा हाफ उपलब्ध रहेगा।')}</div><div class="stallgrid">${e.stalls.map(s=>stallHTML(s)).join('')}</div>${selected?`<div class="card"><b>${tr('Selected space:','चुनी गई जगह:')} ${selected.stallId} ${selected.halfId||''}</b><p>${selected.size} · ₹${Number(selected.price).toLocaleString('en-IN')}</p><label>${tr('Vendor / Business name','वेंडर / बिजनेस का नाम')}</label><input id="bookingName" placeholder="${tr('Your name','आपका नाम')}" value="${db.vendor?.name||''}"><label>${tr('Mobile number','मोबाइल नंबर')}</label><input id="bookingPhone" placeholder="+91XXXXXXXXXX" value="${db.vendor?.phone||''}"><button class="primary" style="width:100%;margin-top:12px" onclick="submitBooking()">${tr('Submit booking request','बुकिंग अनुरोध भेजें')}</button></div>`:''}`}
- if(page==='bookings'){a.innerHTML=`<h2>${tr('My Booking Requests','मेरे बुकिंग अनुरोध')}</h2>${db.bookings.length?db.bookings.map(b=>`<div class="card"><b>${b.event}</b><p class="meta">${tr('Space','जगह')}: ${b.stall} ${b.half||''}<br>${b.size}<br>${tr('Vendor','वेंडर')}: ${b.name} · ${b.phone}</p><p><b>₹${Number(b.price).toLocaleString('en-IN')}</b></p><span class="badge">${b.status}</span></div>`).join(''):`<div class="empty">▣<h3>${tr('No booking requests yet','अभी कोई बुकिंग नहीं है')}</h3><button class="primary" onclick="go('events')">${tr('Browse Events','इवेंट देखें')}</button></div>`}`}
- if(page==='profile'){a.innerHTML=`<div class="card"><h2>${tr('Vendor Profile','वेंडर प्रोफाइल')}</h2>${db.vendor?`<p><b>${db.vendor.name}</b></p><p class="meta">${db.vendor.business||''}<br>${db.vendor.phone}</p><button class="outline" onclick="editProfile()">${tr('Edit details','जानकारी बदलें')}</button>`:`<p class="muted">${tr('Enter your details to create a demo vendor profile. Firebase OTP connection will be added in the production build.','डेमो वेंडर प्रोफाइल बनाने के लिए जानकारी भरें। प्रोडक्शन वर्जन में Firebase OTP जोड़ा जाएगा।')}</p>`}<label>${tr('Full name','पूरा नाम')}</label><input id="profName" placeholder="${tr('Vendor name','वेंडर का नाम')}" value="${db.vendor?.name||''}"><label>${tr('Business name','बिजनेस का नाम')}</label><input id="profBusiness" placeholder="${tr('Business name','बिजनेस का नाम')}" value="${db.vendor?.business||''}"><label>${tr('Mobile number','मोबाइल नंबर')}</label><input id="profPhone" placeholder="+91XXXXXXXXXX" value="${db.vendor?.phone||''}"><button class="primary" style="width:100%;margin-top:14px" onclick="saveProfile()">${tr('Save profile','प्रोफाइल सेव करें')}</button></div>`}
- if(page==='admin'){a.innerHTML=`<h2>${tr('Event & Stall Admin (Demo)','इवेंट और स्टॉल एडमिन (डेमो)')}</h2><div class="notice">${tr('Demo admin screen only. Do not publish as a live secure admin panel until role-based Firebase authentication and security rules are connected.','यह केवल डेमो एडमिन स्क्रीन है। Role-based Firebase login और Security Rules जोड़े बिना इसे लाइव सुरक्षित एडमिन पैनल न मानें।')}</div><div class="card"><h3>${tr('Add new event','नया इवेंट जोड़ें')}</h3><label>${tr('Event name','इवेंट का नाम')}</label><input id="newTitle"><label>${tr('Date','तारीख')}</label><input id="newDate" placeholder="e.g. 25 January 2027"><label>${tr('Venue','स्थान')}</label><input id="newVenue"><label>${tr('Area / City','इलाका / शहर')}</label><input id="newArea"><label>${tr('Expected footfall','अनुमानित फुटफॉल')}</label><input id="newCrowd"><label>${tr('Event time','समय')}</label><input id="newTime" placeholder="11:00 AM – 9:00 PM"><button class="primary" style="width:100%;margin-top:12px" onclick="addEvent()">${tr('Create event','इवेंट बनाएँ')}</button></div><div class="card"><h3>${tr('Add stall to an event','इवेंट में स्टॉल जोड़ें')}</h3><label>${tr('Choose event','इवेंट चुनें')}</label><select id="adminEvent">${db.events.map(e=>`<option value="${e.id}">${e.title}</option>`).join('')}</select><label>${tr('Stall number','स्टॉल नंबर')}</label><input id="stallNo" placeholder="A04"><label>${tr('Canopy / stall type','कैनोपी / स्टॉल प्रकार')}</label><select id="stallType"><option value="split">10 × 10 ft canopy — can split into two 10 × 5 ft halves</option><option value="full">Full single space (10 × 10 ft or 10 × 5 ft)</option></select><label>${tr('Full stall price (₹)','फुल स्टॉल कीमत (₹)')}</label><input id="stallPrice" type="number" min="0" placeholder="10000"><label>${tr('Stall size','स्टॉल साइज')}</label><select id="stallSize"><option>10 × 10 ft</option><option>10 × 5 ft</option><option>8 × 8 ft</option><option>Custom</option></select><button class="primary" style="width:100%;margin-top:12px" onclick="addStall()">${tr('Add stall','स्टॉल जोड़ें')}</button></div><div class="card"><h3>${tr('Booking requests','बुकिंग अनुरोध')}</h3>${db.bookings.length?db.bookings.map(b=>`<div class="card"><b>${b.event} — ${b.stall} ${b.half||''}</b><p class="meta">${b.name} · ${b.phone}<br>${b.size} · ₹${b.price}</p><span class="badge">${b.status}</span><div class="row"><button class="primary" onclick="setBookingStatus('${b.id}','Approved')">Approve</button><button class="danger" onclick="setBookingStatus('${b.id}','Rejected')">Reject</button></div></div>`).join(''):'<p class="muted">No requests yet.</p>'}</div>`}
+<div class="container">
+<h1>DAZZLING EVENTS</h1>
+<p>VENDOR REGISTRATION & BOOKING</p>
+
+<div id="loginBox">
+<h2>Vendor Login</h2>
+<input id="mobile" type="tel"
+placeholder="Mobile Number with +91">
+<div id="recaptcha-container"></div>
+<button id="sendOtp">Send OTP</button>
+
+<input id="otp" placeholder="Enter OTP">
+<button id="verifyOtp">Verify OTP</button>
+<p id="loginMsg"></p>
+</div>
+
+<div id="profileBox" class="hidden">
+<h2>Vendor Profile</h2>
+<input id="vendorName" placeholder="Vendor Name">
+<input id="businessName" placeholder="Business Name">
+<button id="saveProfile">Save Profile</button>
+<p id="profileMsg"></p>
+</div>
+
+<div id="dashboard" class="hidden">
+<h2>Vendor Dashboard</h2>
+<p id="welcome"></p>
+<button id="loadEvents">View Available Events</button>
+<div id="events"></div>
+<h2>My Bookings</h2>
+<button id="loadBookings">View My Bookings</button>
+<div id="bookings"></div>
+<button id="logout">Logout</button>
+</div>
+</div>
+
+<script type="module">
+ import { auth } from "./firebase-config.js";
+import { sendVendorOTP, verifyVendorOTP } from "./vendor-auth.js";
+import { saveVendorProfile } from "./vendor-profile.js";
+import { getEvents, getStalls, getMyBookings } from "./vendor-data.js";
+import { requestStallBooking } from "./vendor-booking.js";
+
+const $ = id => document.getElementById(id);
+
+let currentMobile = "";
+let currentUser = null;
+
+function show(id){
+  ["loginBox","profileBox","dashboard"].forEach(x =>
+    $(x).classList.add("hidden")
+  );
+  $(id).classList.remove("hidden");
 }
-function stallHTML(s){
- if(s.mode==='split'){let av=s.halves.filter(h=>h.status==='available').length;return `<div class="stall ${av?'available':'booked'}"><strong>${s.id} · ${s.size}</strong><small>${tr('Full canopy','पूरा कैनोपी')}: ₹${s.price.toLocaleString('en-IN')}<br>${tr('Half space','हाफ जगह')}: 10 × 5 ft</small><div class="subslots">${s.halves.map(h=>`<button class="subslot ${h.status!=='available'?'taken':''} ${selected?.halfId===h.id?'pick':''}" ${h.status==='available'?`onclick="pickSpace('${s.id}','${h.id}')"`:'disabled'}>${h.id}<br>${h.status==='available'?'Available':'Booked'}<br>₹${h.price}</button>`).join('')}</div><button class="outline" style="width:100%;margin-top:8px" onclick="pickFull('${s.id}')" ${s.halves.some(h=>h.status!=='available')?'disabled':''}>${tr('Book full 10×10','पूरा 10×10 बुक करें')} · ₹${s.price}</button></div>`}
- let booked=s.status==='booked';return `<button class="stall ${booked?'booked':'available'}" ${booked?'disabled':`onclick="pickSpace('${s.id}','')"`}><strong>${s.id} · ${s.size}</strong><small>${booked?tr('Booked','बुक हो चुका'):tr('Available','उपलब्ध')}<br>₹${s.price.toLocaleString('en-IN')}</small></button>`
+
+$("sendOtp").onclick = async () => {
+  try {
+    currentMobile = $("mobile").value.trim();
+    await sendVendorOTP(currentMobile);
+    $("loginMsg").textContent = "OTP भेज दिया गया है।";
+  } catch(e) {
+    $("loginMsg").textContent = e.message;
+  }
+};
+
+$("verifyOtp").onclick = async () => {
+  try {
+    currentUser = await verifyVendorOTP($("otp").value.trim());
+    $("loginMsg").textContent = "मोबाइल सत्यापित!";
+    await routeUser();
+  } catch(e) {
+    $("loginMsg").textContent = e.message;
+  }
+};
+
+async function routeUser(){
+  const { db } = await import("./firebase-config.js");
+  const { collection, query, where, getDocs } =
+    await import("https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js");
+
+  const q = query(collection(db,"vendors"),
+    where("authUid","==",currentUser.uid));
+  const result = await getDocs(q);
+
+  if(result.empty){
+    show("profileBox");
+  } else {
+    $("welcome").textContent =
+      "Welcome " + (result.docs[0].data()["Vendor Name"] || "Vendor");
+    show("dashboard");
+  }
 }
-function openEvent(id){selectedEvent=id;selected=null;page='detail';render();document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'))}
-function pickSpace(stallId,halfId){let e=db.events.find(x=>x.id===selectedEvent),s=e.stalls.find(x=>x.id===stallId);if(halfId){let h=s.halves.find(x=>x.id===halfId);selected={stallId,halfId,size:h.label,price:h.price}}else selected={stallId,halfId:'',size:s.size,price:s.price};render()}
-function pickFull(stallId){let e=db.events.find(x=>x.id===selectedEvent),s=e.stalls.find(x=>x.id===stallId);selected={stallId,halfId:'FULL',size:s.size,price:s.price};render()}
-function submitBooking(){let name=document.getElementById('bookingName').value.trim(),phone=document.getElementById('bookingPhone').value.trim();if(!name||!phone){alert(tr('Please enter name and mobile number.','कृपया नाम और मोबाइल नंबर भरें।'));return}let e=db.events.find(x=>x.id===selectedEvent),s=e.stalls.find(x=>x.id===selected.stallId);if(selected.halfId&&selected.halfId!=='FULL'){let h=s.halves.find(x=>x.id===selected.halfId);if(!h||h.status!=='available'){alert('This half is no longer available.');return}h.status='pending';h.vendor=name}else if(selected.halfId==='FULL'){if(s.mode==='split'&&s.halves.some(h=>h.status!=='available')){alert('One or both halves are already reserved. Full canopy unavailable.');return}s.status='pending'}else{if(s.status&&s.status!=='available'){alert('Not available');return}s.status='pending'}db.bookings.unshift({id:'REQ-'+Date.now(),event:e.title,stall:s.id,half:selected.halfId||'',size:selected.size,price:selected.price,name,phone,status:'Pending approval'});db.vendor={name,business:db.vendor?.business||'',phone};save();selected=null;go('bookings');alert(tr('Request saved in this device demo. It is not yet sent to the live Dazzling Events database.','अनुरोध इस डिवाइस के डेमो में सेव हुआ है। यह अभी लाइव Dazzling Events डेटाबेस में नहीं भेजा गया है।'))}
-function saveProfile(){let name=document.getElementById('profName').value.trim(),business=document.getElementById('profBusiness').value.trim(),phone=document.getElementById('profPhone').value.trim();if(!name||!business||!phone){alert(tr('Fill all fields.','सभी जानकारी भरें।'));return}db.vendor={name,business,phone};save();alert(tr('Demo profile saved.','डेमो प्रोफाइल सेव हो गई।'));render()}
-function editProfile(){document.getElementById('profName').focus()}
-function addEvent(){let title=document.getElementById('newTitle').value.trim(),date=document.getElementById('newDate').value.trim(),venue=document.getElementById('newVenue').value.trim();if(!title||!date||!venue){alert('Event name, date and venue are required.');return}db.events.push({id:'evt'+Date.now(),title,date,venue,area:document.getElementById('newArea').value,crowd:document.getElementById('newCrowd').value,time:document.getElementById('newTime').value,stalls:[]});save();render();alert('Event added in local demo.')}
-function addStall(){let e=db.events.find(x=>x.id===document.getElementById('adminEvent').value),id=document.getElementById('stallNo').value.trim().toUpperCase(),price=Number(document.getElementById('stallPrice').value),type=document.getElementById('stallType').value,size=document.getElementById('stallSize').value;if(!e||!id||!price||e.stalls.some(s=>s.id===id)){alert('Check event, unique stall number and price.');return}let s={id,size,price,mode:type,status:'available',halves:[]};if(type==='split'){s.size='10 × 10 ft canopy';s.halves=[{id:id+'-A',label:'Half A · 10 × 5 ft',price:Math.round(price/2),status:'available',vendor:''},{id:id+'-B',label:'Half B · 10 × 5 ft',price:Math.round(price/2),status:'available',vendor:''}]}e.stalls.push(s);save();render();alert('Stall added.')}
-function setBookingStatus(id,status){let b=db.bookings.find(x=>x.id===id);if(!b)return;b.status=status;let e=db.events.find(x=>x.title===b.event),s=e?.stalls.find(x=>x.id===b.stall);if(s){if(b.half&&b.half!=='FULL'){let h=s.halves.find(x=>x.id===b.half);if(h){h.status=status==='Approved'?'booked':status==='Rejected'?'available':'pending';if(status==='Rejected')h.vendor=''}}else{s.status=status==='Approved'?'booked':status==='Rejected'?'available':'pending'}}save();render()}
-render();
+
+$("saveProfile").onclick = async () => {
+  try {
+    await saveVendorProfile(
+      $("vendorName").value.trim(),
+      $("businessName").value.trim(),
+      currentMobile
+    );
+    $("profileMsg").textContent = "Profile सफलतापूर्वक सेव हो गई!";
+    $("welcome").textContent = "Welcome " + $("vendorName").value;
+    show("dashboard");
+  } catch(e) {
+    $("profileMsg").textContent = e.message;
+  }
+};
+
+$("loadEvents").onclick = async () => {
+  try {
+    const events = await getEvents();
+    $("events").innerHTML = "";
+
+    if(!events.length){
+      $("events").textContent = "अभी कोई Active Event उपलब्ध नहीं है।";
+      return;
+    }
+
+    for(const ev of events){
+      const card = document.createElement("div");
+      card.className = "card";
+      const name = (ev["Event Name"] || "").trim();
+
+      card.innerHTML = `
+        <h3>${name}</h3>
+        <p>${ev.Venue || ""}</p>
+        <p>${ev["Event Date"] || ""}</p>
+        <button>View Stalls</button>
+        <div class="stallList"></div>
+      `;
+
+      card.querySelector("button").onclick = async () => {
+        const list = card.querySelector(".stallList");
+        list.innerHTML = "Loading...";
+
+        try {
+          const stalls = await getStalls(ev["Event Name"]);
+          list.innerHTML = "";
+
+          if(!stalls.length){
+            list.textContent = "अभी Stall उपलब्ध नहीं हैं।";
+            return;
+          }
+
+          stalls.forEach(stall => {
+            const box = document.createElement("div");
+            box.className = "card";
+
+            const status = String(stall.Status || "").trim();
+            const split = stall.stallType === "split";
+            const a = String(stall.halfAStatus || "Available").trim();
+            const b = String(stall.halfBStatus || "Available").trim();
+
+            box.innerHTML = `
+              <h3>Stall ${stall["Stall Number"] || ""}</h3>
+              <p>Price: ₹${stall.Price || ""}</p>
+              <p>Status: ${status}</p>
+              <select class="part">
+                ${split ? `
+                  <option value="Half-A" ${a!=="Available"?"disabled":""}>Half A (10×5)</option>
+                  <option value="Half-B" ${b!=="Available"?"disabled":""}>Half B (10×5)</option>
+                  <option value="Full" ${a!=="Available"||b!=="Available"?"disabled":""}>Full (10×10)</option>
+                ` : `
+                  <option value="Full">Full Stall</option>
+                `}
+              </select>
+              <button class="book">Request Booking</button>
+              <p class="msg"></p>
+            `;
+
+            const bookButton = box.querySelector(".book");
+            const msg = box.querySelector(".msg");
+
+            if(status !== "Available") bookButton.disabled = true;
+
+            bookButton.onclick = async () => {
+              try {
+                const part = box.querySelector(".part").value;
+                const amount = Number(stall.Price || 0);
+                await requestStallBooking(
+                  stall.id,
+                  ev["Event Name"],
+                  part,
+                  amount
+                );
+                msg.textContent = "Booking request भेज दी गई!";
+                bookButton.disabled = true;
+              } catch(e) {
+                msg.textContent = e.message;
+              }
+            };
+
+            list.appendChild(box);
+          });
+        } catch(e) {
+          list.textContent = e.message;
+        }
+      };
+
+      $("events").appendChild(card);
+    }
+  } catch(e) {
+    $("events").textContent = e.message;
+  }
+};
+
+$("loadBookings").onclick = async () => {
+  try {
+    const bookings = await getMyBookings();
+    $("bookings").innerHTML = "";
+
+    if(!bookings.length){
+      $("bookings").textContent = "अभी कोई Booking नहीं है।";
+      return;
+    }
+
+    bookings.forEach(b => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.textContent =
+        `${b["Event Name"]} | Stall ${b["Stall Number"]} | ${b.stallPart || "Full"} | ${b["Booking Status"]}`;
+      $("bookings").appendChild(div);
+    });
+  } catch(e) {
+    $("bookings").textContent = e.message;
+  }
+};
+
+$("logout").onclick = async () => {
+  await auth.signOut();
+  location.reload();
+};
+
+if(auth.currentUser){
+  currentUser = auth.currentUser;
+  routeUser().catch(console.error);
+}
 </script>
 </body>
 </html>
+ 
