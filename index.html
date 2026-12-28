@@ -309,7 +309,7 @@ addButton("Half-B","Book Half B",first(stall,["Half B","halfBStatus","Half B Sta
 
   async function bookStall(stall,part,price) {
     const number = clean(first(stall,["Stall Number","stallNumber","Number"],""));
-    if (!confirm(number + " के लिए " + part + " booking request भेजनी है?")) return;
+    // Mobile compatibility: confirmation skipped
     try {
       await requestStallBooking(stall.id,currentEventName,part,price);
       alert("Booking request भेज दी गई।");
