@@ -166,9 +166,18 @@ $("loadEvents").onclick = async () => {
     $("events").innerHTML = "";
 
     if(!events.length){
-      $("events").textContent = "अभी कोई Active Event उपलब्ध नहीं है।";
-      return;
-    }
+  $("events").innerHTML = `
+    <div class="card">
+      <h3>EVENT DEBUG REPORT</h3>
+      <p>Firebase Project: dazzling-event-vendor</p>
+      <p>Collection: events</p>
+      <p>Events Found: 0</p>
+      <p>Login UID: ${auth.currentUser?.uid || "Not Found"}</p>
+      <p>Firebase से कोई Active Event नहीं मिला।</p>
+    </div>
+  `;
+  return;
+}
 
     for(const ev of events){
       const card = document.createElement("div");
