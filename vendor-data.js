@@ -20,10 +20,7 @@ export async function getEvents() {
 
   console.log("Firebase Events Data:", events);
 
-  return events.filter(event =>
-    String(event.Status || "").trim() === "Active"
-  );
-}
+  return events;
 
   const result = await getDocs(q);
 
